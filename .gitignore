@@ -1,9 +1,4 @@
 # Environment variables and secrets
-.env
-.env*.local
-*.env
-backend/.env
-frontend/.env*.local
 *.pem
 *.key
 
