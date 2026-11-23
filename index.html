@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="Check suspicious messages and URLs for common scam warning signs. Analysis happens in your browser; links are never opened.">
+  <title>Signal — Scam &amp; phishing checker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Signal home"><span class="brand-mark" aria-hidden="true">S</span><span>signal<span class="brand-period">.</span></span></a>
+    <nav aria-label="Main navigation"><a href="#checker">Checker</a><a href="#learn">Learn</a></nav>
+    <span class="privacy-pill"><span class="privacy-dot"></span> Private by design</span>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A moment before you click</p>
+        <h1 id="hero-title">Something feel<br>off? <em>Check first.</em></h1>
+        <p class="hero-text">Paste a message or a link. We’ll point out common warning signs in plain language, so you can make a more informed choice.</p>
+        <a class="hero-link" href="#checker">Check a message <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="hero-card card-back"><span class="tiny-lock">⌑</span><i></i><i></i><i></i></div>
+        <div class="hero-card card-front"><div class="card-top"><span class="card-icon">✳</span><span class="card-label">SIGNAL CHECK</span><span class="card-menu">···</span></div><div class="card-score"><strong>?</strong><span>Take a closer look</span></div><div class="card-bars"><i></i><i></i><i></i></div><div class="card-footer"><span>Think before you tap</span><span>↗</span></div></div>
+        <span class="spark spark-a">✳</span><span class="spark spark-b">✦</span><span class="art-note">Your inbox<br>has a bodyguard.</span>
+      </div>
+    </section>
+
+    <section class="checker-section" id="checker" aria-labelledby="checker-title">
+      <div class="section-heading"><div><p class="eyebrow">THE QUICK CHECK</p><h2 id="checker-title">Read the signs.</h2></div><p>Nothing is sent anywhere.<br>Your text stays on this device.</p></div>
+      <div class="checker-grid">
+        <div class="input-panel">
+          <div class="tabs" role="tablist" aria-label="What would you like to check?">
+            <button class="tab active" id="message-tab" role="tab" aria-selected="true" aria-controls="message-panel" data-mode="message"><span>▤</span> Message</button>
+            <button class="tab" id="url-tab" role="tab" aria-selected="false" aria-controls="url-panel" data-mode="url"><span>↗</span> URL</button>
+          </div>
+          <div id="message-panel" role="tabpanel" aria-labelledby="message-tab">
+            <label class="input-label" for="message-input">Paste a message or offer</label>
+            <p class="input-hint">SMS, WhatsApp forward, job offer, or anything that raised a flag.</p>
+            <textarea id="message-input" maxlength="10000" placeholder="Paste the message here…" spellcheck="false"></textarea>
+          </div>
+          <div id="url-panel" role="tabpanel" aria-labelledby="url-tab" hidden>
+            <label class="input-label" for="url-input">Paste a web address</label>
+            <p class="input-hint">We inspect the text of the address only. We never open it.</p>
+            <input id="url-input" type="text" maxlength="2048" placeholder="https://example.com" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url">
+          </div>
+          <div class="input-bottom"><span id="char-count">0 / 10,000</span><button class="clear-btn" id="clear-btn" type="button">Clear</button></div>
+          <button class="analyze-btn" id="analyze-btn" type="button"><span>Check for warning signs</span><span aria-hidden="true">↗</span></button>
+          <p class="input-footnote"><span aria-hidden="true">⌑</span> Analysis runs locally in your browser. No links are opened.</p>
+        </div>
+        <div class="result-panel" id="result-panel" aria-live="polite" aria-atomic="false">
+          <div class="empty-state" id="empty-state"><div class="empty-icon">✳</div><h3>Your readout will show up here.</h3><p>Paste something you’re unsure about and run a check. We’ll explain what stood out and what you can do next.</p><div class="empty-divider"></div><p class="empty-small"><span>✦</span> A low score doesn’t prove a message is safe.</p></div>
+          <div id="results" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="learn-section" id="learn" aria-labelledby="learn-title">
+      <div class="learn-intro"><p class="eyebrow">A LITTLE KNOW-HOW GOES A LONG WAY</p><h2 id="learn-title">Trust your pause.</h2><p>Scams often work by making you feel rushed, lucky, or afraid. A few steady habits can help you spot the pressure.</p><div class="learn-stamp" aria-hidden="true">STAY<br>CURIOUS<br><span>✳</span></div></div>
+      <div class="learn-content">
+        <div class="tips-grid">
+          <article class="tip-card"><span class="tip-number">01</span><h3>Urgency is a tactic.</h3><p>Pause when a message says “act now” or threatens to close an account. Contact the organisation through its official app or number.</p></article>
+          <article class="tip-card"><span class="tip-number">02</span><h3>Never share an OTP.</h3><p>Real banks and services won’t ask you to tell them a one-time code, password, or full card details over a message.</p></article>
+          <article class="tip-card"><span class="tip-number">03</span><h3>Offers shouldn’t cost you.</h3><p>Be wary of a job or internship that asks for a registration fee, deposit, or payment to secure a selection.</p></article>
+          <article class="tip-card"><span class="tip-number">04</span><h3>Check the address.</h3><p>Lookalike spellings and shortened links can hide where a link leads. Don’t click to find out; verify through a trusted channel.</p></article>
+        </div>
+        <div class="quiz-card" id="quiz-card"><div class="quiz-top"><span class="quiz-tag">THE 30-SECOND QUIZ</span><span class="quiz-count" id="quiz-count">1 / 3</span></div><h3 id="quiz-question">A recruiter offers you an internship but asks for a ₹999 “seat confirmation” fee. What’s the safest next step?</h3><div class="quiz-options" id="quiz-options"></div><div class="quiz-feedback" id="quiz-feedback" aria-live="polite" hidden></div><button id="quiz-next" class="quiz-next" type="button" hidden>Next question <span>→</span></button></div>
+      </div>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">S</span><span>signal<span class="brand-period">.</span></span></a><p>An awareness aid, not a guarantee of safety. When in doubt, verify independently.</p><a href="#top" class="back-top">Back to top ↑</a></footer>
+</body>
+</html>
